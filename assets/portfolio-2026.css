@@ -4,3 +4,6 @@
 @media(max-width:22rem){h1{font-size:2.8rem}.proof-grid>div{padding:.85rem .55rem}.nav nav{gap:0 .8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 .project-symbol .arrow-icon{width:1.65rem;height:1.65rem}.project-links .arrow-icon,.note>a .arrow-icon{display:inline-block;vertical-align:-.12em;margin-left:.16em;width:.9em;height:.9em}
+
+/* Project titles keep the card scale while using the correct heading level. */
+.project h2{font:400 1.85rem/1.03 var(--serif);letter-spacing:-.04em;max-width:none}
