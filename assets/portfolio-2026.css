@@ -31,3 +31,17 @@
   .case-study a[href^="https://"]::after{content:" (" attr(href) ")";font-weight:400;overflow-wrap:anywhere}
   .case-study .case-print-source{display:block;margin-top:1rem}
 }
+
+.project:target{outline:3px solid var(--violet);outline-offset:2px;scroll-margin-top:1rem}
+.project .project-permalink{font-weight:550}
+.share-view{margin-top:.7rem}
+.share-view summary{cursor:pointer;width:fit-content}
+.share-view label{margin-top:.45rem;max-width:42rem}
+.recovery-search{max-width:44rem;margin-top:1.5rem}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.evidence-card{padding:1.15rem;border:1px solid var(--line);border-radius:.7rem;background:var(--white);scroll-margin-top:1rem}
+.evidence-card:target{outline:3px solid var(--violet);outline-offset:2px}
+.evidence-card h2{font-size:2rem;margin-bottom:.8rem}
+.evidence-card dt{font-size:.88rem;font-weight:700;margin-top:.65rem}
+.evidence-card dd{font-size:.9rem;color:var(--muted)}
+.evidence-card>a{display:inline-block;margin-top:.8rem;font-weight:700}
