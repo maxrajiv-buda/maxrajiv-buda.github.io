@@ -15,3 +15,7 @@ Live: [https://rajivbuda.com](https://rajivbuda.com)
 - LinkedIn: [rajivbuda-692410b0](https://www.linkedin.com/in/rajivbuda-692410b0)
 - GitHub: [maxrajiv-buda](https://github.com/maxrajiv-buda)
 - Location: Bengaluru, India
+
+## Check discovery routes locally
+
+Run `python3 tools/check-project-routes.py` from the checkout. This offline check catches broken internal links and anchors, duplicate IDs, and missing canonical/sitemap entries in the project directory, evidence pages, and 404 route.
