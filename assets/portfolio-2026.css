@@ -7,3 +7,27 @@
 
 /* Project titles keep the card scale while using the correct heading level. */
 .project h2{font:400 1.85rem/1.03 var(--serif);letter-spacing:-.04em;max-width:none}
+
+.project-finder{margin:0 0 1.5rem;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--white)}
+.project-finder[hidden],.project-grid>.project[hidden]{display:none}
+.project-finder-inputs{display:flex;align-items:end;flex-wrap:wrap;gap:.65rem 1rem}
+.project-finder label{display:grid;gap:.25rem;flex:1 1 13rem;min-width:0;font-size:.86rem;font-weight:710}
+.project-finder input,.project-finder select{width:100%;min-width:0;min-height:2.85rem;padding:.5rem .65rem;border:1px solid var(--muted);border-radius:.4rem;background:var(--white);color:var(--ink);font:inherit}
+.project-finder :is(input,select,button):focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.project-finder button{cursor:pointer}
+.project-finder p{margin-top:.6rem;color:var(--muted);font-size:.88rem}
+.case-contents{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;margin-top:1rem;font-size:.9rem;font-weight:700}
+.case-study h2:target,.case-study h2:focus-visible{outline:2px solid var(--violet);outline-offset:5px}
+.case-print-source{display:none}
+@media print{
+  body:has(.case-study){background:#fff;color:#000;font-size:11pt}
+  body:has(.case-study) :is(.site-header,.footer,.skip,.case-contents){display:none}
+  .case-study .wrap{width:auto}
+  .case-study :is(.subhero,.section){padding-block:1rem}
+  .case-study :is(h1,h2){font-size:22pt;max-width:none;break-after:avoid;color:#000}
+  .case-study :is(h1,h2) em,.case-study .lead{color:#000}
+  .case-study .buttons{margin-top:.7rem}
+  .case-study .button{background:none;border:0;color:#000;padding:0;min-height:0;text-decoration:underline}
+  .case-study a[href^="https://"]::after{content:" (" attr(href) ")";font-weight:400;overflow-wrap:anywhere}
+  .case-study .case-print-source{display:block;margin-top:1rem}
+}
