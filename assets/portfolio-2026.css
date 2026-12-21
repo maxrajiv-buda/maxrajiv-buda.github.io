@@ -155,3 +155,42 @@
  .portrait-first .portrait-lead img{aspect-ratio:4/3;object-position:50% 8%;max-height:290px}
  .portrait-first .intro-copy h1{font-size:clamp(2.28rem,9.5vw,3.8rem)}
 }
+
+/* Portfolio studio: clear decisions, hand-built illustrations, and visitor-controlled motion. */
+[hidden].studio-toolbar,[hidden].studio-controls,[hidden].studio-scene,[hidden].studio-feedback,.studio-fallback[hidden]{display:none}
+.studio-hero-link{color:#245aa2;text-decoration-thickness:.13em}
+.portfolio-studio{padding:0 0 clamp(2.1rem,6vw,5rem);scroll-margin-top:1rem}
+.studio-intro{display:grid;grid-template-columns:1.4fr .6fr;gap:1rem;align-items:end;margin:0 0 1rem}
+.studio-intro h2{font-size:clamp(2rem,5vw,4.4rem);margin:.4rem 0}
+.studio-intro>p{color:var(--muted);font-size:.93rem;max-width:37ch}
+.studio-shell{background:#101a2d;color:#f2f5fc;border:1px solid #273d59;border-radius:1.05rem;overflow:hidden;box-shadow:0 1rem 2.6rem #162c5326}
+.studio-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #304057;background:#182741}
+.studio-toolbar button,.studio-controls button{font:inherit;font-weight:700;cursor:pointer;min-height:3rem;color:inherit}
+.studio-toolbar button{background:none;border:0;text-align:left;padding:.6rem .85rem;font-size:clamp(.75rem,1.4vw,.94rem);border-bottom:3px solid transparent}
+.studio-toolbar button span{color:#aacfff;margin-right:.25rem;font:700 .66rem system-ui}
+.studio-toolbar button[aria-pressed=true]{background:#233955;border-color:#9ac5ff}
+.studio-toolbar button:focus-visible,.studio-controls button:focus-visible,.studio-scene a:focus-visible{outline:3px solid #b9dbff;outline-offset:-3px}
+.studio-scene{--scene:#98c9ff;display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(.9rem,4vw,2.4rem);align-items:start;padding:clamp(1rem,4vw,2.3rem)}
+.studio-scene[data-panel=career]{--scene:#9ce3c7}
+.studio-scene[data-panel=monsoon]{--scene:#ffccae}
+.studio-copy h3{font:400 clamp(1.65rem,3.5vw,3.05rem)/1.03 var(--serif);letter-spacing:-.035em;margin:.45rem 0 .75rem;max-width:21ch}
+.studio-copy>p:not(.studio-label){font-size:.92rem;color:#d5e1ef;max-width:49ch}
+.studio-copy>a{display:inline-block;color:var(--scene);margin-top:.9rem;font-size:.87rem;font-weight:720}
+.studio-label{color:var(--scene);font-weight:770;font-size:.69rem;letter-spacing:.11em;text-transform:uppercase}
+.studio-label span{float:right;color:#d5e1ef;letter-spacing:.04em}
+.studio-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.studio-controls button{border:1px solid #607895;border-radius:.48rem;background:#1a2b44;padding:.4rem .7rem;font-size:.85rem;text-align:left}
+.studio-controls button:hover,.studio-controls button[aria-pressed=true]{background:var(--scene);color:#102032;border-color:var(--scene)}
+.studio-visual{border:1px solid #435974;border-radius:.76rem;background:linear-gradient(135deg,#1c2c43,#142237);padding:clamp(.8rem,2.5vw,1.45rem)}
+.studio-visual dl{margin:.75rem 0 0}
+.studio-visual dl div{display:flex;justify-content:space-between;gap:.65rem;padding:.55rem 0;border-bottom:1px solid #435671;font-size:.83rem}
+.studio-visual dt{font-weight:720}.studio-visual dd{margin:0;text-align:right;color:#d1e3fd}.studio-visual .signal-good{color:#b8efce}
+.studio-quote{font:400 clamp(1.3rem,3vw,2.15rem)/1.2 var(--serif);margin:.85rem 0 .1rem}
+.studio-visual .studio-feedback{margin:.7rem 0 0;padding:.6rem .65rem;border-left:2px solid var(--scene);background:#213854;color:#eef5ff;font-size:.86rem}
+.studio-monsoon img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.45rem}
+.studio-fallback{margin-top:.8rem}
+@media(max-width:46rem){.studio-intro,.studio-scene{grid-template-columns:1fr}.studio-intro{gap:.3rem}}
+@media(max-width:23rem){.studio-toolbar button{padding-inline:.45rem}.studio-toolbar button span{display:block}}
+@media(prefers-reduced-motion:no-preference){.studio-controls button,.studio-toolbar button{transition:background-color .16s ease,color .16s ease,border-color .16s ease}}
+
+.studio-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
