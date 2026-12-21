@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = 'https://rajivbuda.com'
-CHECK = ('/about/', '/projects/', '/projects/june/', '/projects/evidence/', '/projects/briefing/', '/404.html')
+CHECK = ('/work-with-me/', '/about/', '/projects/', '/projects/june/', '/projects/evidence/', '/projects/briefing/', '/404.html')
 
 
 class Page(HTMLParser):
