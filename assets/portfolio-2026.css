@@ -45,3 +45,26 @@
 .evidence-card dt{font-size:.88rem;font-weight:700;margin-top:.65rem}
 .evidence-card dd{font-size:.9rem;color:var(--muted)}
 .evidence-card>a{display:inline-block;margin-top:.8rem;font-weight:700}
+
+.brief-topics,.brief-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.1rem;margin:1.1rem 0 0}
+.brief-topics a{font-weight:690;padding:.4rem .15rem}
+.brief-topics [aria-current]{text-decoration-thickness:.18em;color:var(--violet)}
+.brief-actions[hidden],.brief-actions input[hidden],.brief-card[hidden]{display:none}
+.brief-actions button{cursor:pointer}
+.brief-actions input{flex:1 1 19rem;min-width:0;padding:.5rem;border:1px solid var(--muted);border-radius:.35rem}
+.brief-actions p{flex-basis:100%;font-size:.87rem;color:var(--muted)}
+.brief-actions :is(input,button):focus-visible,.brief-card h2:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.brief-deck{display:grid;gap:1rem}
+.brief-card{padding:clamp(1rem,3vw,2rem)}
+.brief-card h2{max-width:none;margin:.45rem 0 .9rem}
+.brief-card dd{max-width:62ch}
+@media print{
+  body:has(.project-brief){background:#fff;color:#000;font-size:11pt}
+  body:has(.project-brief) :is(.site-header,.footer,.skip,.brief-topics,.brief-actions){display:none}
+  .project-brief .wrap{width:auto}
+  .project-brief .subhero{padding:0 0 .8rem}
+  .project-brief h1{font-size:25pt;max-width:none}
+  .project-brief h1 em,.project-brief :is(.lead,dd){color:#000}
+  .brief-card{break-inside:avoid;background:#fff;padding:.65rem}
+  .brief-card a::after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-weight:400}
+}
