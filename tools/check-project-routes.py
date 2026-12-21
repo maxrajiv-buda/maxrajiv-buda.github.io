@@ -29,6 +29,8 @@ class Page(HTMLParser):
         attr = {'a': 'href', 'script': 'src', 'img': 'src', 'form': 'action'}.get(tag)
         if attr and attrs.get(attr):
             self.links.append(attrs[attr])
+        if tag == 'link' and attrs.get('rel') in ('icon', 'stylesheet', 'preload') and attrs.get('href'):
+            self.links.append(attrs['href'])
 
 
 def resolve(path):
@@ -44,6 +46,12 @@ def verify():
     failures = []
     targets = {}
     sitemap = [node.text for node in ElementTree.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
+    for loc, count in Counter(sitemap).items():
+        url = urlsplit(loc or '')
+        if (url.scheme, url.netloc) != ('https', 'rajivbuda.com') or url.query or url.fragment or not resolve(url.path):
+            failures.append(f'sitemap: invalid or missing page {loc!r}')
+        if count > 1:
+            failures.append(f'sitemap: duplicate entry {loc!r}')
     for route in CHECK:
         path = resolve(route)
         if path is None:

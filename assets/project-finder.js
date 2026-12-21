@@ -8,15 +8,23 @@
   const cards = [...document.querySelectorAll('#project-results [data-category]')];
   if (!panel || !search || !category || !clear || !status || !share || cards.length === 0) return;
 
-  const normalize = (value) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const normalize = (value) => value.normalize('NFKD').replace(/\p{M}/gu, '')
+    .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const rows = cards.map((card) => ({
-    card, category: card.dataset.category, text: normalize(card.textContent),
+    card, category: card.dataset.category,
+    text: normalize([...card.querySelectorAll('.project-id span:last-child, h2, :scope > p')]
+      .map((part) => part.textContent).join(' ')),
   }));
   const readQuery = () => {
     const params = new URLSearchParams(location.search);
     search.value = (params.get('q') || '').trim().slice(0, 80);
     const key = params.get('category') || '';
     category.value = [...category.options].some((option) => option.value === key) ? key : '';
+    // A link naming a specific card takes priority over conflicting directory filters.
+    if (rows.some(({ card }) => location.hash === '#' + card.id)) {
+      search.value = '';
+      category.value = '';
+    }
   };
   const apply = () => {
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
@@ -48,5 +56,7 @@
   share.addEventListener('focus', () => share.select());
   readQuery();
   apply();
+  // History traversal may restore input values after the initial script has run.
+  window.addEventListener('pageshow', () => requestAnimationFrame(apply));
   panel.hidden = false;
 })();
