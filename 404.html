@@ -13,7 +13,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="wordmark" href="/" aria-label="Rajiv Buda home"><span class="rb" aria-hidden="true">RB.</span> Rajiv Buda</a>
+      <a class="wordmark" href="/" aria-label="Rajiv Buda home"><img class="rb-mark" src="/assets/brand/rajiv-buda-mark.svg" alt="" width="36" height="36"> Rajiv Buda</a>
     </div>
   </header>
   <main class="wrap section" id="main" tabindex="-1">
@@ -24,6 +24,9 @@
       <a class="button" href="/">Back to home</a>
       <a class="button-text" href="/projects/">Browse projects</a>
     </div>
+    <form class="project-finder recovery-search" action="/projects/" method="get" role="search" aria-label="Search the project directory">
+      <div class="project-finder-inputs"><label for="recovery-query">Find a project<input id="recovery-query" type="search" name="q" maxlength="80" required pattern=".*\S.*" title="Enter a project name or keyword."></label><button type="submit" class="button">Search projects</button></div>
+    </form>
   </main>
 </body>
 </html>
