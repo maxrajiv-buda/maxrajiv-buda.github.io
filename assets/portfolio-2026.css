@@ -140,3 +140,18 @@
  .welcome-path summary:hover{background:#dfeafb}
 }
 @media(max-width:46rem){.welcome-path-grid{grid-template-columns:1fr}}
+
+/* Rajiv comes first; the portrait precedes the greeting in DOM and on screen. */
+.portrait-first{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1rem,4vw,3.8rem);padding-block:clamp(1.35rem,4.5vw,4.55rem)}
+.portrait-first .portrait-lead img{aspect-ratio:6/5;object-fit:cover;object-position:50% 9%;filter:none}
+.portrait-first .portrait-lead::after{display:none}
+.portrait-first .portrait-lead{box-shadow:0 .65rem 1.65rem #162c5326}
+.portrait-first .portrait-lead figcaption{padding:.6rem .75rem}
+.portrait-first .intro-copy h1{max-width:16ch;font-size:clamp(2.5rem,5.9vw,5.7rem);line-height:1;letter-spacing:-.055em;animation:none;margin:0 0 .6rem}
+.portrait-first .intro-copy .lead{margin-top:.6rem;max-width:47ch}
+.portrait-first .buttons{margin-top:1rem}
+@media(max-width:43rem){
+ .portrait-first{grid-template-columns:1fr;gap:1rem;padding-block:.75rem 1.8rem}
+ .portrait-first .portrait-lead img{aspect-ratio:4/3;object-position:50% 8%;max-height:290px}
+ .portrait-first .intro-copy h1{font-size:clamp(2.28rem,9.5vw,3.8rem)}
+}
