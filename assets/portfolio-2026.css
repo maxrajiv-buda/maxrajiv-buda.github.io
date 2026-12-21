@@ -99,3 +99,44 @@
 .principle-grid{margin-top:1.1rem}
 .principle-grid h3{font:400 clamp(1.4rem,2.7vw,2rem)/1.1 var(--serif);letter-spacing:-.035em;margin:.55rem 0}
 .principle-grid article>p:not(.eyebrow){font-size:.95rem;color:var(--muted)}
+
+/* Each approved public project gets its own identity, not a generic portfolio icon. */
+.branded-project{--project-accent:#245aa2;--project-wash:#edf3fc;border-top:4px solid var(--project-accent)}
+.branded-project:hover,.branded-project:focus-within{border-color:var(--project-accent)}
+.branded-project[data-brand=june]{--project-accent:#70436a;--project-wash:#f3e7f2}
+.branded-project[data-brand=hireonai]{--project-accent:#20654e;--project-wash:#e6f3ec}
+.branded-project[data-brand=polar-orca]{--project-accent:#244b72;--project-wash:#e7f2fc}
+.branded-project[data-brand=fishing-cat]{--project-accent:#305c47;--project-wash:#ecf0dc}
+.branded-project[data-brand=account-brief]{--project-accent:#405688;--project-wash:#ebeff8}
+.branded-project[data-brand=barsa]{--project-accent:#865338;--project-wash:#f6ece1}
+.project-brand{display:flex;align-items:center;gap:.75rem;margin:1rem 0;padding:.65rem;border-radius:.58rem;background:var(--project-wash);color:var(--project-accent)}
+.project-brand-mark{flex:none;width:3.375rem;height:3.375rem;object-fit:cover;border-radius:.62rem;box-shadow:0 2px 5px #11192a21}
+.project-brand span{font-size:.79rem;font-weight:720;line-height:1.3}
+@media(max-width:22rem){.project-brand{gap:.5rem}.project-brand-mark{width:2.8rem;height:2.8rem}}
+
+.welcome-hero h1{max-width:16ch;font-size:clamp(2.8rem,6.7vw,6.6rem);margin-top:0}
+.welcome-hero .button{margin-right:.15rem}
+@media(max-width:22rem){.welcome-hero h1{font-size:2.65rem}}
+
+.welcome-path{padding-block:0 clamp(2rem,5vw,4rem)}
+.welcome-path-heading h2{font-size:clamp(1.75rem,4vw,3.2rem);max-width:none;margin:.35rem 0 1rem}
+.welcome-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;align-items:start}
+.welcome-path details{border:1px solid var(--line);border-radius:.7rem;background:var(--white);overflow:hidden}
+.welcome-path details[open]{border-color:var(--accent-blue);background:#edf4fd}
+.welcome-path summary{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;min-height:3.2rem;cursor:pointer;font-weight:760;font-size:.88rem;list-style:none}
+.welcome-path summary::-webkit-details-marker{display:none}
+.welcome-path summary span{color:var(--accent-blue);font:700 .7rem/1 var(--ui)}
+.welcome-path summary::after{content:"+";margin-left:auto;font-size:1.1rem}
+.welcome-path details[open] summary::after{content:"−"}
+.welcome-path summary:focus-visible{outline:3px solid var(--accent-blue);outline-offset:-4px;border-radius:.55rem}
+.welcome-path details div{padding:0 .9rem .9rem;font-size:.85rem;color:var(--muted)}
+.welcome-path details div a{display:inline-block;margin-top:.55rem;color:var(--accent-blue);font-weight:750}
+@keyframes welcome-settle{from{transform:translateY(6px)}to{transform:translateY(0)}}
+@keyframes path-enter{from{transform:translateY(4px);opacity:.72}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .welcome-hero h1{animation:welcome-settle .45s ease-out both}
+ .welcome-path details[open] div{animation:path-enter .2s ease-out both}
+ .welcome-path details,.welcome-path summary{transition:background-color .18s ease,border-color .18s ease}
+ .welcome-path summary:hover{background:#dfeafb}
+}
+@media(max-width:46rem){.welcome-path-grid{grid-template-columns:1fr}}
