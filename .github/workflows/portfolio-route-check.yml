@@ -1,0 +1,19 @@
+name: Portfolio route acceptance
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'sitemap.xml'
+      - 'tools/check-project-routes.py'
+      - '.github/workflows/portfolio-route-check.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public routes, fragments and retired bookmarks
+        run: python3 tools/check-project-routes.py

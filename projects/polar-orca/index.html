@@ -32,6 +32,8 @@
   :root { --bg:#000; --ink:#f4f1ea; --muted:#c8c2b8; --line:rgba(244,241,234,.16); --soft:#141414; --signal:#ffe500; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  .skip-content { position: absolute; z-index: 1000; top: 12px; left: 12px; padding: .65rem 1rem; background: var(--bg); color: var(--ink); border: 2px solid currentColor; transform: translateY(-200%); }
+  .skip-content:focus { transform: none; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: Figtree, ui-sans-serif, system-ui, sans-serif; line-height: 1.55; }
   a { color: inherit; }
   h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -0.03em; margin: 0; }
@@ -122,10 +124,12 @@
 <script defer src="/assets/premium-theme.js?v=6" data-pt></script>
 </head>
 <body>
+<a class="skip-content" href="#main-content">Skip to main content</a>
 <nav class="nav">
   <a class="brand" href="/"><span class="mark">RB</span> Rajiv Buda</a>
   <a class="quiet" href="/projects/">All AI projects</a>
 </nav>
+<main id="main-content" tabindex="-1">
 <header class="hero">
   <div class="wrap">
     <div class="po-hero">
@@ -229,6 +233,8 @@ out = model.generate(**inputs, max_new_tokens=200)
 print(tokenizer.decode(out[0], skip_special_tokens=True))</code></pre>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
