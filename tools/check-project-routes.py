@@ -111,6 +111,10 @@ def verify():
                 failures.append(f'{route}: active page must not silently redirect')
         for raw in page.links:
             link = urlsplit(urljoin(ORIGIN + route, raw))
+            # A known private implementation repo is not a public source.
+            # Keep the public case study and evidence available without login.
+            if link.netloc == 'github.com' and link.path.lower().startswith('/maxrajiv-buda/juniper-agent/'):
+                failures.append(f'{route}: public link points to a private implementation repository')
             if (link.scheme, link.netloc) != ('https', 'rajivbuda.com'):
                 continue
             if route not in RETIRED and link.path in RETIRED:
