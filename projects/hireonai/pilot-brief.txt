@@ -1,0 +1,40 @@
+HireOnAI — proposed buyer evaluation
+Nonbinding discussion worksheet | Fictional data only
+Public walkthrough: https://rajivbuda.com/projects/hireonai/
+
+WHO
+Recruiters and talent teams screening specialist roles
+One recruiter or hiring manager who owns a screening workflow and can describe at a high level what makes an answer verifiable.
+
+ONE PROBLEM
+A shortlist should show what the candidate’s evidence supports and what it does not, instead of hiding qualifications behind a score.
+
+15-MINUTE AGENDA
+- 0–3 min: choose a fictional role and agree must-have versus desirable evidence.
+- 3–10 min: compare an invented candidate with the role, surface a qualification gap and review the suggested draft.
+- 10–13 min: inspect consent and receipt evidence; do not submit a real application or infer an unsupported answer.
+- 13–15 min: compare reviewer decisions and elapsed time; decide whether a further synthetic evaluation has value.
+
+IN SCOPE
+One fictional job description, invented candidate records and a reviewed matching/draft workflow. The recruiter retains the hiring decision; no real CV upload, job-portal posting or automatic employer submission.
+
+OBSERVE AND CHECK
+- Every must-have requirement has a supported, missing or unconfirmed evidence state.
+- Unsupported qualifications remain unconfirmed; a human makes the decision.
+- No real candidate records or applications are processed, and the recruiter can reject the result.
+
+SUCCESS CRITERIA
+Reviewer can explain each must-have match, spot missing evidence and reject unsupported claims. Compare measured time with the current process without assuming the tool improves outcomes.
+
+BEFORE A REAL PILOT
+Dedicated durable account cutover, ownership/consent and security review, approved sender and portal permissions, worker acceptance, and local employment/AI requirements before a real pilot.
+If a check fails, stop. If the evaluation passes, identify a business owner,
+budget and mutually agreed acceptance criteria. The buyer and authorized
+reviewers agree data handling, duration, support, restore, exit and legal
+requirements before any real data. Pricing and commercial terms are not offered.
+
+This document is not a contract, order, price quote, license, SLA,
+certification, customer case study or promise of savings.
+
+Evaluation references: https://www.jobscan.co/video-resume-match-report
+https://cloudsecurityalliance.org/artifacts/ccm-lite-and-caiq-lite-v4

@@ -39,12 +39,27 @@ class Page(HTMLParser):
         self.social_description = []
         self.social_image = []
         self.videos = []
+        self.pilot_fields = []
+        self.pilot_actions = []
+        self.pilot_checks = 0
+        self.pilot_calculators = 0
+        self.form_count = 0
         self.jsonld = []
         self._ld_buffer = None
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if 'data-pilot-estimator' in attrs:
+            self.pilot_calculators += 1
+        if 'data-field' in attrs:
+            self.pilot_fields.append(attrs['data-field'])
+        if 'data-action' in attrs:
+            self.pilot_actions.append((attrs['data-action'], attrs.get('type')))
+        if tag == 'input' and attrs.get('type') == 'checkbox' and attrs.get('id', '').startswith('pilot-check-'):
+            self.pilot_checks += 1
+        if tag == 'form':
+            self.form_count += 1
         if tag == 'html':
             self.lang = attrs.get('lang')
         if tag == 'h1':
@@ -230,6 +245,25 @@ def verify():
                             or not re.fullmatch(r'PT[0-9]+S', meta.get('duration', ''))
                             or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', meta.get('uploadDate', ''))):
                         failures.append(f'{route}: inaccurate video discovery metadata')
+            # Buyer evaluation is linked, local-only and has an accessible scope brief.
+            for anchor in ('buyer-pilot', 'pilot-scope', 'pilot-trust', 'pilot-estimate-title', 'pilot-check-title'):
+                if page.ids[anchor] != 1:
+                    failures.append(f'{route}: missing or duplicate evaluation anchor {anchor}')
+            for link in ('#buyer-pilot', '/assets/pilot-estimator.js', '/assets/pilot-evaluation.css',
+                         f'/projects/{product}/pilot-brief.txt'):
+                if link not in page.links:
+                    failures.append(f'{route}: missing pilot evaluation link {link}')
+            if page.pilot_calculators != 1 or page.form_count != 0:
+                failures.append(f'{route}: expected local calculator and no submitting forms')
+            if set(page.pilot_fields) != {'count', 'current', 'observed', 'hourly', 'currency'} or len(page.pilot_fields) != 5:
+                failures.append(f'{route}: expected five distinct local estimator controls')
+            if set(page.pilot_actions) != {('calculate', 'button'), ('example', 'button'), ('clear', 'button')}:
+                failures.append(f'{route}: estimator controls must be non-submitting buttons')
+            if page.pilot_checks != 3:
+                failures.append(f'{route}: expected three acceptance checks')
+            brief = resolve(f'/projects/{product}/pilot-brief.txt')
+            if not brief or 'Nonbinding discussion worksheet' not in brief.read_text(encoding='utf-8'):
+                failures.append(f'{route}: missing nonbinding scope worksheet')
             if '/projects/#pilot-products' not in page.links:
                 failures.append(f'{route}: no return link to product evaluations')
             enquiry = [link for link in page.links if link.startswith('mailto:') and 'subject=' in link and 'body=' in link]

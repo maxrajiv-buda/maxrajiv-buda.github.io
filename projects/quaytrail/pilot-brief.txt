@@ -1,0 +1,40 @@
+Quaytrail — proposed buyer evaluation
+Nonbinding discussion worksheet | Fictional data only
+Public walkthrough: https://rajivbuda.com/projects/quaytrail/
+
+WHO
+Solar EPC sales and delivery teams
+One sales lead and one delivery owner who can describe how quote revisions and handoffs work today.
+
+ONE PROBLEM
+A quote changes after engineering review, and delivery needs to know which version was accepted.
+
+15-MINUTE AGENDA
+- 0–3 min: identify today’s approval handoff and agree what counts as a correct answer.
+- 3–10 min: change a fictional two-roof quote, distinguish proposed from accepted scope, and record execution evidence without sending a document.
+- 10–13 min: review the preserved revision after restart and name the next owner.
+- 13–15 min: compare elapsed time, incorrect answers and missing evidence; decide whether a further pilot has a useful purpose.
+
+IN SCOPE
+One fictional commercial project with two quote revisions, one accepted version, linked contract execution evidence and a next-owner handoff. No live sales pipeline or customer contract uploads.
+
+OBSERVE AND CHECK
+- Reviewer identifies the current accepted revision (not merely the latest draft).
+- Reviewer points to execution evidence and the linked delivery handoff owner.
+- Every externally sent quote or contract remains outside this workflow; no outbound message is sent.
+
+SUCCESS CRITERIA
+Two reviewers identify the accepted version and owner correctly and measure their own baseline and observed time; record discrepancies as failures, not saved time.
+
+BEFORE A REAL PILOT
+Secure runtime database connection, recovery rehearsal, tenant isolation and buyer/privacy approval before any real pilot. The tested candidate is not the old hosted pilot. No outbound messaging, e-signature or invoice delivery is implied.
+If a check fails, stop. If the evaluation passes, identify a business owner,
+budget and mutually agreed acceptance criteria. The buyer and authorized
+reviewers agree data handling, duration, support, restore, exit and legal
+requirements before any real data. Pricing and commercial terms are not offered.
+
+This document is not a contract, order, price quote, license, SLA,
+certification, customer case study or promise of savings.
+
+Evaluation references: https://www.salesforce.com/news/stories/customer-zero-pilots/
+https://cloudsecurityalliance.org/artifacts/ccm-lite-and-caiq-lite-v4

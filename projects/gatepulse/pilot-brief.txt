@@ -1,0 +1,40 @@
+GatePulse — proposed buyer evaluation
+Nonbinding discussion worksheet | Fictional data only
+Public walkthrough: https://rajivbuda.com/projects/gatepulse/
+
+WHO
+Housing society committees and residential security operators
+One committee representative and one guard or facility manager who can describe the current manual visitor authorization and access handover process.
+
+ONE PROBLEM
+A guard must know who may enter, while a committee needs traceability without exposing household records unnecessarily.
+
+15-MINUTE AGENDA
+- 0–3 min: identify a manual authorization pain point and what a guard must verify.
+- 3–10 min: issue an invented visitor pass, check physical presence manually, record arrival and exit.
+- 10–13 min: try a reused code and review the committee-controlled invitation and handover workflow using fictional records.
+- 13–15 min: compare correct and rejected outcomes; decide whether another controlled trial is worth discussing.
+
+IN SCOPE
+One fictional gate, one resident, one visitor, one guard and one committee role. Simulated arrival, exit and authorization outcomes; no physical gate integration, real resident data or payments.
+
+OBSERVE AND CHECK
+- Guard verifies physical presence manually; a valid fictional pass is logged and closed.
+- Replayed, expired or revoked access must not authorize a new entry.
+- Household handover and roles must not reveal another household’s records; note any failed check.
+
+SUCCESS CRITERIA
+Guard and committee complete the agreed fictional cases; invalid/replayed access is rejected, household isolation is checked and any manual fallback is discussed.
+
+BEFORE A REAL PILOT
+Durable serving database, administrator MFA, tenant privacy/security review, hardware and outage procedures, tested restoration and local acceptance before real onboarding.
+If a check fails, stop. If the evaluation passes, identify a business owner,
+budget and mutually agreed acceptance criteria. The buyer and authorized
+reviewers agree data handling, duration, support, restore, exit and legal
+requirements before any real data. Pricing and commercial terms are not offered.
+
+This document is not a contract, order, price quote, license, SLA,
+certification, customer case study or promise of savings.
+
+Evaluation references: https://mygate.com/society-management-system/how-to-choose/
+https://cloudsecurityalliance.org/artifacts/ccm-lite-and-caiq-lite-v4
