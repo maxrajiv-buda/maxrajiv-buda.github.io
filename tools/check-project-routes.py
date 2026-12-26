@@ -127,6 +127,17 @@ def verify():
                     targets[target] = Page(target).ids
                 if targets[target][unquote(link.fragment)] != 1:
                     failures.append(f'{route}: missing or ambiguous anchor {raw}')
+    # Keep the customer-facing evidence reachable in both directions.
+    directory = resolve('/projects/')
+    evidence = resolve('/projects/evidence/')
+    if directory and evidence:
+        directory_page, evidence_page = Page(directory), Page(evidence)
+        for card, project in (('quaytrail-evidence', 'project-quaytrail'),
+                              ('hireon-evidence', 'project-hireonai')):
+            if '/projects/evidence/#' + card not in directory_page.links:
+                failures.append(f'project directory: missing evidence link {card}')
+            if evidence_page.ids[card] != 1 or '/projects/#' + project not in evidence_page.links:
+                failures.append(f'evidence: missing card or return link {card}')
     return failures
 
 
