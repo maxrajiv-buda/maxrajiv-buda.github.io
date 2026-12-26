@@ -214,8 +214,9 @@ def verify():
                 failures.append(f'{route}: missing social metadata')
             if any('noindex' in value.lower() for value in page.robots):
                 failures.append(f'{route}: product discovery page must be indexable')
-            if len(page.videos) != 1 or page.ids['demo-transcript'] != 1:
-                failures.append(f'{route}: expected one video and text walkthrough')
+            expected_videos = 2 if product == 'hireonai' else 1
+            if len(page.videos) != expected_videos or page.ids['demo-transcript'] != 1:
+                failures.append(f'{route}: unexpected number of videos or missing text walkthrough')
             else:
                 video = page.videos[0]
                 demo = f'/assets/demos/{product}.mp4'
@@ -236,7 +237,7 @@ def verify():
                 if page.social_image != [ORIGIN + poster]:
                     failures.append(f'{route}: missing product-specific social image')
                 video_meta = [value for value in page.jsonld if isinstance(value, dict) and value.get('@type') == 'VideoObject']
-                if len(video_meta) != 1:
+                if len(video_meta) != expected_videos:
                     failures.append(f'{route}: missing unique VideoObject data')
                 else:
                     meta = video_meta[0]
@@ -245,6 +246,25 @@ def verify():
                             or not re.fullmatch(r'PT[0-9]+S', meta.get('duration', ''))
                             or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', meta.get('uploadDate', ''))):
                         failures.append(f'{route}: inaccurate video discovery metadata')
+            if product == 'hireonai':
+                demo = '/assets/demos/hireonai-recruiter.mp4'
+                poster = '/assets/demos/hireonai-recruiter-poster.jpg'
+                if page.ids['recruiter-demo'] != 1 or page.ids['recruiter-transcript'] != 1 or '#recruiter-demo' not in page.links:
+                    failures.append(f'{route}: recruiter walkthrough must be directly reachable')
+                recruiter = [v for v in page.videos if v.get('src') == demo]
+                if (len(recruiter) != 1 or 'controls' not in recruiter[0] or 'autoplay' in recruiter[0]
+                        or recruiter[0].get('poster') != poster or recruiter[0].get('aria-describedby') != 'recruiter-transcript'
+                        or 'playsinline' not in recruiter[0] or recruiter[0].get('preload') != 'metadata'):
+                    failures.append(f'{route}: recruiter video missing accessible controls or text alternative')
+                demo_path, poster_path = resolve(demo), resolve(poster)
+                if not demo_path or not poster_path or b'ftyp' not in demo_path.read_bytes()[:32] or poster_path.read_bytes()[:3] != bytes((255,216,255)):
+                    failures.append(f'{route}: invalid recruiter video/poster')
+                metas = [m for m in page.jsonld if isinstance(m, dict) and m.get('contentUrl') == ORIGIN + demo]
+                if len(metas) != 1 or metas[0].get('thumbnailUrl') != [ORIGIN + poster] or metas[0].get('duration') != 'PT45S':
+                    failures.append(f'{route}: recruiter video metadata mismatch')
+                recruiter_mail = [unquote(x) for x in page.links if x.startswith('mailto:') and 'guided%20recruiter%20evaluation' in x]
+                if not recruiter_mail or not all('HireOnAI career assistant preview enquiry' in x and 'must-have criterion' in x for x in recruiter_mail):
+                    failures.append(f'{route}: missing recruiter-specific enquiry using existing subject')
             # Buyer evaluation is linked, local-only and has an accessible scope brief.
             for anchor in ('buyer-pilot', 'pilot-scope', 'pilot-trust', 'pilot-estimate-title', 'pilot-check-title'):
                 if page.ids[anchor] != 1:
