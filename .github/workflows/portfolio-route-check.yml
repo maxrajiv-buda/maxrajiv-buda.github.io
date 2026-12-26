@@ -6,6 +6,8 @@ on:
       - 'assets/**'
       - 'sitemap.xml'
       - 'tools/check-project-routes.py'
+      - 'tools/pilot-estimator.test.cjs'
+      - 'projects/*/pilot-brief.txt'
       - '.github/workflows/portfolio-route-check.yml'
 permissions:
   contents: read
@@ -17,3 +19,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check public routes, fragments and retired bookmarks
         run: python3 tools/check-project-routes.py
+
+      - name: Test buyer scenario arithmetic and controls
+        run: node --test tools/pilot-estimator.test.cjs
