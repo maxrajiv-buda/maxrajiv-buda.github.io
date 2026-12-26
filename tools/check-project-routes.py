@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = 'https://rajivbuda.com'
 CHECK = ('/', '/work-with-me/', '/about/', '/technology/', '/playbook/', '/destination/',
          '/projects/', '/projects/june/', '/projects/evidence/', '/projects/briefing/',
-         '/projects/polar-orca/', '/projects/account-brief/', '/404.html')
+         '/projects/polar-orca/', '/projects/account-brief/', '/404.html',
+         '/projects/quaytrail/', '/projects/gatepulse/', '/projects/hireonai/')
 RETIRED = {
     '/projects/account-brief/': ('/projects/', '/projects/#project-account-brief'),
 }
@@ -30,6 +31,10 @@ class Page(HTMLParser):
         self.mains = 0
         self.titles = 0
         self.missing_alt = 0
+        self.description = []
+        self.social_url = []
+        self.social_title = []
+        self.social_description = []
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attributes):
@@ -45,6 +50,14 @@ class Page(HTMLParser):
         if tag == 'img' and 'alt' not in attrs:
             self.missing_alt += 1
         if tag == 'meta':
+            if attrs.get('name', '').lower() == 'description':
+                self.description.append(attrs.get('content', ''))
+            if attrs.get('property') == 'og:url':
+                self.social_url.append(attrs.get('content', ''))
+            if attrs.get('property') == 'og:title':
+                self.social_title.append(attrs.get('content', ''))
+            if attrs.get('property') == 'og:description':
+                self.social_description.append(attrs.get('content', ''))
             if attrs.get('name', '').lower() == 'robots':
                 self.robots.append(attrs.get('content', '').lower())
             if attrs.get('http-equiv', '').lower() == 'refresh':
@@ -138,6 +151,32 @@ def verify():
                 failures.append(f'project directory: missing evidence link {card}')
             if evidence_page.ids[card] != 1 or '/projects/#' + project not in evidence_page.links:
                 failures.append(f'evidence: missing card or return link {card}')
+    # Product discovery pages must remain indexable and connected to the portfolio.
+    pilot = ('quaytrail', 'gatepulse', 'hireonai')
+    directory = resolve('/projects/')
+    home = resolve('/')
+    if directory and home:
+        directory_page, home_page = Page(directory), Page(home)
+        if '/projects/#pilot-products' not in home_page.links or directory_page.ids['pilot-products'] != 1:
+            failures.append('missing homepage to product evaluation directory journey')
+        for product in pilot:
+            route = f'/projects/{product}/'
+            target = resolve(route)
+            if route not in directory_page.links or not target:
+                failures.append(f'{route}: missing directory discovery link or route')
+                continue
+            page = Page(target)
+            if page.description != page.social_description or len(page.description) != 1 or not page.description[0].strip():
+                failures.append(f'{route}: missing or inconsistent page description')
+            if page.social_url != [ORIGIN + route] or len(page.social_title) != 1 or not page.social_title[0].strip():
+                failures.append(f'{route}: missing social metadata')
+            if any('noindex' in value.lower() for value in page.robots):
+                failures.append(f'{route}: product discovery page must be indexable')
+            if '/projects/#pilot-products' not in page.links:
+                failures.append(f'{route}: no return link to product evaluations')
+            enquiry = [link for link in page.links if link.startswith('mailto:') and 'subject=' in link and 'body=' in link]
+            if not enquiry:
+                failures.append(f'{route}: missing founder enquiry link')
     return failures
 
 
