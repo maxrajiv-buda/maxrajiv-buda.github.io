@@ -5,6 +5,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
+import json
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +37,10 @@ class Page(HTMLParser):
         self.social_url = []
         self.social_title = []
         self.social_description = []
+        self.social_image = []
+        self.videos = []
+        self.jsonld = []
+        self._ld_buffer = None
         self.feed(path.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attributes):
@@ -58,6 +64,8 @@ class Page(HTMLParser):
                 self.social_title.append(attrs.get('content', ''))
             if attrs.get('property') == 'og:description':
                 self.social_description.append(attrs.get('content', ''))
+            if attrs.get('property') == 'og:image':
+                self.social_image.append(attrs.get('content', ''))
             if attrs.get('name', '').lower() == 'robots':
                 self.robots.append(attrs.get('content', '').lower())
             if attrs.get('http-equiv', '').lower() == 'refresh':
@@ -66,11 +74,30 @@ class Page(HTMLParser):
             self.ids[attrs['id']] += 1
         if tag == 'link' and attrs.get('rel') == 'canonical':
             self.canonicals.append(attrs.get('href'))
-        attr = {'a': 'href', 'script': 'src', 'img': 'src', 'form': 'action'}.get(tag)
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self._ld_buffer = []
+        if tag == 'video':
+            self.videos.append(attrs)
+            if attrs.get('poster'):
+                self.links.append(attrs['poster'])
+        attr = {'a': 'href', 'script': 'src', 'img': 'src', 'form': 'action', 'video': 'src', 'source': 'src', 'track': 'src'}.get(tag)
         if attr and attrs.get(attr):
             self.links.append(attrs[attr])
         if tag == 'link' and attrs.get('rel') in ('icon', 'stylesheet', 'preload') and attrs.get('href'):
             self.links.append(attrs['href'])
+
+
+    def handle_data(self, data):
+        if self._ld_buffer is not None:
+            self._ld_buffer.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'script' and self._ld_buffer is not None:
+            try:
+                self.jsonld.append(json.loads(''.join(self._ld_buffer)))
+            except ValueError:
+                self.jsonld.append(None)
+            self._ld_buffer = None
 
 
 def resolve(path):
@@ -172,6 +199,37 @@ def verify():
                 failures.append(f'{route}: missing social metadata')
             if any('noindex' in value.lower() for value in page.robots):
                 failures.append(f'{route}: product discovery page must be indexable')
+            if len(page.videos) != 1 or page.ids['demo-transcript'] != 1:
+                failures.append(f'{route}: expected one video and text walkthrough')
+            else:
+                video = page.videos[0]
+                demo = f'/assets/demos/{product}.mp4'
+                poster = f'/assets/demos/{product}-poster.jpg'
+                if ('controls' not in video or 'autoplay' in video or video.get('preload') != 'metadata'
+                        or 'playsinline' not in video or video.get('src') != demo or video.get('poster') != poster
+                        or video.get('aria-describedby') != 'demo-transcript'
+                        or not resolve(demo) or not resolve(poster)):
+                    failures.append(f'{route}: video assets or playback accessibility missing')
+                demo_path, poster_path = resolve(demo), resolve(poster)
+                if demo_path and poster_path:
+                    with demo_path.open('rb') as video_file:
+                        header = video_file.read(32)
+                    with poster_path.open('rb') as poster_file:
+                        image_header = poster_file.read(3)
+                    if b'ftyp' not in header or image_header != bytes((255, 216, 255)):
+                        failures.append(f'{route}: not a valid MP4/JPEG file signature')
+                if page.social_image != [ORIGIN + poster]:
+                    failures.append(f'{route}: missing product-specific social image')
+                video_meta = [value for value in page.jsonld if isinstance(value, dict) and value.get('@type') == 'VideoObject']
+                if len(video_meta) != 1:
+                    failures.append(f'{route}: missing unique VideoObject data')
+                else:
+                    meta = video_meta[0]
+                    if (meta.get('contentUrl') != ORIGIN + demo or meta.get('thumbnailUrl') != [ORIGIN + poster]
+                            or not meta.get('name') or not meta.get('description')
+                            or not re.fullmatch(r'PT[0-9]+S', meta.get('duration', ''))
+                            or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', meta.get('uploadDate', ''))):
+                        failures.append(f'{route}: inaccurate video discovery metadata')
             if '/projects/#pilot-products' not in page.links:
                 failures.append(f'{route}: no return link to product evaluations')
             enquiry = [link for link in page.links if link.startswith('mailto:') and 'subject=' in link and 'body=' in link]
