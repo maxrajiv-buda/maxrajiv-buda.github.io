@@ -215,6 +215,10 @@ def verify():
             if any('noindex' in value.lower() for value in page.robots):
                 failures.append(f'{route}: product discovery page must be indexable')
             expected_videos = 2 if product == 'hireonai' else 1
+            if page.ids['demo-guide'] != 1 or '#demo-transcript' not in page.links or f'/assets/demos/{product}.mp4' not in page.links:
+                failures.append(f'{route}: missing playable demo usage guide or accessible text link')
+            if product == 'hireonai' and (page.ids['recruiter-guide'] != 1 or '#recruiter-transcript' not in page.links):
+                failures.append(f'{route}: missing recruiter usage guide or text link')
             if len(page.videos) != expected_videos or page.ids['demo-transcript'] != 1:
                 failures.append(f'{route}: unexpected number of videos or missing text walkthrough')
             else:
