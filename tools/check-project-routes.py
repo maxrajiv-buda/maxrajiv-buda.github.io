@@ -127,6 +127,21 @@ def resolve(path):
 def verify():
     failures = []
     targets = {}
+    contact = 'rajiv@rajivbuda.com'
+    for public in [*ROOT.rglob('*.html'), *(ROOT / 'assets').glob('*.js'), ROOT / 'README.md']:
+        source = public.read_text(encoding='utf-8')
+        if re.search(r'(?i)maxrajiv2?@gmail\.com', unquote(source)):
+            failures.append(f'{public.relative_to(ROOT)}: personal contact address remains')
+        for _, recipient in re.findall(r'(?i)(mailto:)([^?\"\s<>()\]\[]+)', source):
+            if unquote(recipient).lower() != contact:
+                failures.append(f'{public.relative_to(ROOT)}: non-business mailto recipient')
+    home_page, quaytrail_page = Page(ROOT / 'index.html'), Page(ROOT / 'projects/quaytrail/index.html')
+    if '/projects/quaytrail/' not in home_page.links:
+        failures.append('homepage: missing direct Quaytrail discovery link')
+    if 'https://solar-operations-crm-pilot.onrender.com' not in quaytrail_page.links or '#demo' not in quaytrail_page.links:
+        failures.append('Quaytrail: missing hosted demo or recorded fallback')
+    if not any(url.startswith('mailto:' + contact) for url in quaytrail_page.links):
+        failures.append('Quaytrail: missing business enquiry link')
     sitemap = [node.text for node in ElementTree.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
     for loc, count in Counter(sitemap).items():
         url = urlsplit(loc or '')

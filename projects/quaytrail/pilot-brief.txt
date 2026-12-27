@@ -1,6 +1,8 @@
 Quaytrail — proposed buyer evaluation
 Nonbinding discussion worksheet | Fictional data only
 Public walkthrough: https://rajivbuda.com/projects/quaytrail/
+Hosted synthetic demo (guided access by arrangement): https://solar-operations-crm-pilot.onrender.com
+Founder contact: rajiv@rajivbuda.com
 
 WHO
 Solar EPC sales and delivery teams
@@ -27,13 +29,13 @@ SUCCESS CRITERIA
 Two reviewers identify the accepted version and owner correctly and measure their own baseline and observed time; record discrepancies as failures, not saved time.
 
 BEFORE A REAL PILOT
-Secure runtime database connection, recovery rehearsal, tenant isolation and buyer/privacy approval before any real pilot. The tested candidate is not the old hosted pilot. No outbound messaging, e-signature or invoice delivery is implied.
+Secure runtime database connection, recovery rehearsal, tenant isolation and buyer/privacy approval before any real pilot. The hosted demo uses synthetic records only; its storage is not yet a durable customer database. No outbound messaging, e-signature or invoice delivery is implied.
 If a check fails, stop. If the evaluation passes, identify a business owner,
 budget and mutually agreed acceptance criteria. The buyer and authorized
 reviewers agree data handling, duration, support, restore, exit and legal
-requirements before any real data. Pricing and commercial terms are not offered.
+requirements before any real data. Commercial terms are not offered.
 
-This document is not a contract, order, price quote, license, SLA,
+This document is not a contract, order, quotation, license, SLA,
 certification, customer case study or promise of savings.
 
 Evaluation references: https://www.salesforce.com/news/stories/customer-zero-pilots/
