@@ -11,7 +11,7 @@ Live: [https://rajivbuda.com](https://rajivbuda.com)
 
 ## Contact
 
-- Email: [maxrajiv@gmail.com](mailto:maxrajiv@gmail.com)
+- Email: [rajiv@rajivbuda.com](mailto:rajiv@rajivbuda.com)
 - LinkedIn: [rajivbuda-692410b0](https://www.linkedin.com/in/rajivbuda-692410b0)
 - GitHub: [maxrajiv-buda](https://github.com/maxrajiv-buda)
 - Location: Bengaluru, India
